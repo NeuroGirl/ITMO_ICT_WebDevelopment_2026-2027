@@ -8,14 +8,14 @@ class MyHTTPServer:
         self.host = host
         self.port = port
         self.name = name
-        self.grades = []
+        self.marks = []
 
-    def serve_forever(self):
+    def serve(self):
         server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         server_socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         server_socket.bind((self.host, self.port))
         server_socket.listen()
-        print(f"[{self.name}] Сервер запущен на http://{self.host}:{self.port}")
+        print(f"Сервер запущен на http://{self.host}:{self.port}")
 
         while True:
             conn, _ = server_socket.accept()
@@ -63,7 +63,7 @@ class MyHTTPServer:
 
     def handle_request(self, method, url, body):
         if method == "POST":
-            subject, grade = "", ""
+            subject, mark = "", ""
             pairs = body.split("&")
             for pair in pairs:
                 if "=" in pair:
@@ -71,16 +71,16 @@ class MyHTTPServer:
                     if k == "subject":
                         # Раскодируем русские буквы
                         subject = unquote(v.replace("+", " "))
-                    elif k == "grade":
-                        grade = v
+                    elif k == "mark":
+                        mark = v
 
-            if subject and grade:
-                self.grades.append({"subject": subject, "grade": grade})
-                print(f"[POST] {subject} -> {grade}")
+            if subject and mark:
+                self.marks.append({"subject": subject, "mark": mark})
+                print(f"[POST] {subject} -> {mark}")
 
         rows = ""
-        for item in self.grades:
-            rows += f"<tr><td>{item['subject']}</td><td>{item['grade']}</td></tr>"
+        for item in self.marks:
+            rows += f"<tr><td>{item['subject']}</td><td>{item['mark']}</td></tr>"
 
         if not rows:
             rows = "<tr><td colspan='2'>Записей пока нет</td></tr>"
@@ -88,7 +88,7 @@ class MyHTTPServer:
         with open("students/K3340/Suslikova_Veronika/laboratory_work_1/task5/journal.html", "r", encoding="utf-8") as f:
             template = f.read()
 
-        html_body = template.replace("{{ grades_table }}", rows)
+        html_body = template.replace("{{ marks_table }}", rows)
         return 200, "OK", html_body
 
     def send_response(self, conn, status_code, reason, body):
@@ -106,11 +106,7 @@ class MyHTTPServer:
 
 if __name__ == "__main__":
     host = sys.argv[1] if len(sys.argv) > 1 else "localhost"
-    port = int(sys.argv[2]) if len(sys.argv) > 2 else 8085
+    port = int(sys.argv[2]) if len(sys.argv) > 2 else 14901
     name = sys.argv[3] if len(sys.argv) > 3 else "MyHTTPServer"
-
     serv = MyHTTPServer(host, port, name)
-    try:
-        serv.serve_forever()
-    except KeyboardInterrupt:
-        pass
+    serv.serve()

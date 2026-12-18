@@ -1,22 +1,20 @@
 import socket
 import threading
 
-nickname = input("Введите ник: ")
-
 client_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 client_socket.connect(('localhost', 14901))
 
-def receive_messages():
+def get_messages():
     while True:
         try:
             message = client_socket.recv(1024).decode()
             print(message)
         except:
-            print("Соединение разорвано.")
             client_socket.close()
             break
 
-recv_thread = threading.Thread(target=receive_messages)
+nickname = input("Введите ник: ")
+recv_thread = threading.Thread(target=get_messages)
 recv_thread.daemon = True
 recv_thread.start()
 
