@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Владелец автомобиля</title>
+</head>
+<body>
+    <h1>Владелец автомобиля</h1>
+    <p>ID: {{ owner.id_owner }}</p>
+    <p>Фамилия: {{ owner.surname }}</p>
+    <p>Имя: {{ owner.first_name }}</p>
+    <p>Дата рождения: {{ owner.birth_date|date:"d.m.Y H:i" }}</p>
+</body>
+</html>
