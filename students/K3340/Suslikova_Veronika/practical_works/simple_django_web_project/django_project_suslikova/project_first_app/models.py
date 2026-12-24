@@ -6,6 +6,9 @@ class Owner(models.Model):
     first_name = models.CharField(max_length=30)
     birth_date = models.DateTimeField()
 
+    def __str__(self):
+        return f'{self.first_name} {self.surname}'
+
 
 class Car(models.Model):
     id_car = models.AutoField(primary_key=True)
@@ -13,7 +16,10 @@ class Car(models.Model):
     make = models.CharField(max_length=20)
     model = models.CharField(max_length=20)
     color = models.CharField(max_length=30, null=True, blank=True)
+    owners = models.ManyToManyField(Owner, through='Ownership')  
 
+    def __str__(self):
+        return f'{self.make} {self.model}'
 
 class Ownership(models.Model):
     id_owner_car = models.AutoField(primary_key=True)

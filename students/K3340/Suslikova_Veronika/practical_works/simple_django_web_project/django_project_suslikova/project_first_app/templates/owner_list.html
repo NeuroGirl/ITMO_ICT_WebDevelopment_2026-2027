@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Владельцы автомобилей</title>
+</head>
+<body>
+    <h1>Владельцы автомобилей</h1>
+    <p><a href="{% url 'owner_create' %}">Добавить владельца</a></p>
+    <ul>
+        {% for owner in owners %}
+            <li>
+                <a href="{% url 'owner_detail' owner.id_owner %}">
+                    {{ owner.surname }} {{ owner.first_name }}
+                </a>
+                — дата рождения: {{ owner.birth_date|date:"d.m.Y" }}
+            </li>
+        {% empty %}
+            <li>Владельцев пока нет.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
