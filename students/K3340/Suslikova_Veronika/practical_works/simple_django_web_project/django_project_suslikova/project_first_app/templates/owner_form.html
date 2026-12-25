@@ -2,10 +2,16 @@
 <html lang="ru">
 <head>
     <meta charset="utf-8">
-    <title>Добавить владельца</title>
+    <title>Регистрация владельца автомобиля</title>
 </head>
 <body>
-    <h1>Добавить владельца</h1>
+    <h1>Регистрация владельца автомобиля</h1>
+    {% if form.errors %}
+        <div role="alert">
+            <p>Пользователь не сохранён. Исправьте ошибки:</p>
+            {{ form.errors }}
+        </div>
+    {% endif %}
     <form method="post">
         {% csrf_token %}
         {{ form.as_p }}

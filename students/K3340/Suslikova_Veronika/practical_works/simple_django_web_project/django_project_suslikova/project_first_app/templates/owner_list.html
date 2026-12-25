@@ -10,10 +10,12 @@
     <ul>
         {% for owner in owners %}
             <li>
-                <a href="{% url 'owner_detail' owner.id_owner %}">
-                    {{ owner.surname }} {{ owner.first_name }}
+                <a href="{% url 'owner_detail' owner.pk %}">
+                    {{ owner.last_name }} {{ owner.first_name }}
                 </a>
-                — дата рождения: {{ owner.birth_date|date:"d.m.Y" }}
+                — дата рождения: {{ owner.birth_date|date:"d.m.Y" }}, паспорт: {{ owner.passport_number }},
+                национальность: {{ owner.nationality }},
+                адрес: {{ owner.home_address }}
             </li>
         {% empty %}
             <li>Владельцев пока нет.</li>

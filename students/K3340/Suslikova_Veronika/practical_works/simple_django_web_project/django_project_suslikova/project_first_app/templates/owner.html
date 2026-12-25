@@ -6,9 +6,12 @@
 </head>
 <body>
     <h1>Владелец автомобиля</h1>
-    <p>ID: {{ owner.id_owner }}</p>
-    <p>Фамилия: {{ owner.surname }}</p>
+    <p>ID: {{ owner.pk }}</p>
+    <p>Фамилия: {{ owner.last_name }}</p>
     <p>Имя: {{ owner.first_name }}</p>
     <p>Дата рождения: {{ owner.birth_date|date:"d.m.Y H:i" }}</p>
+    <p>Номер паспорта: {{ owner.passport_number }}</p>
+    <p>Домашний адрес: {{ owner.home_address }}</p>
+    <p>Национальность: {{ owner.nationality }}</p>
 </body>
 </html>

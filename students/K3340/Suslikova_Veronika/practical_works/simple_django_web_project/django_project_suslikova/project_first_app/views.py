@@ -2,28 +2,29 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
 
-from .forms import CarForm, OwnerForm
-from .models import Car, Owner
+from accounts.models import User
+from .forms import CarForm, UserRegistrationForm
+from .models import Car
 
 
 def owner_list(request):
-    owners = Owner.objects.order_by("surname", "first_name")
+    owners = User.objects.filter(is_superuser=False).order_by("last_name", "first_name")
     return render(request, "owner_list.html", {"owners": owners})
 
 
 def owner_create(request):
     if request.method == "POST":
-        form = OwnerForm(request.POST)
+        form = UserRegistrationForm(request.POST)
         if form.is_valid():
             form.save()
             return redirect("owner_list")
     else:
-        form = OwnerForm()
+        form = UserRegistrationForm()
     return render(request, "owner_form.html", {"form": form})
 
 
 def owner_detail(request, owner_id):
-    owner = get_object_or_404(Owner, pk=owner_id)
+    owner = get_object_or_404(User, pk=owner_id, is_superuser=False)
     return render(request, "owner.html", {"owner": owner})
 
 

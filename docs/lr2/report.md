@@ -295,6 +295,104 @@ urlpatterns = [
 
 ## 1.3 Практическое занятие №2.3
 
+### Сделайте «Владельца автомобиля» пользователем — расширьте модель пользователя его атрибутами. О пользователе должна храниться следующая информация: номер паспорта, домашний адрес, национальность. Дополнительно: отобразите новые поля пользователя в Django Admin, отредактируйте код из предыдущих работ так, чтобы выводилась информация о пользователях, реализуйте интерфейс создания пользователя с новыми атрибутами.
 
+Это потребует от нас серьезных изменений в моделях. Принято решение выделить отдельно Django-приложение accounts, потому что проект уже имел миграции и данные, а у пользовательской модели должна быть своя начальная миграция (`0001_initial.py`), создающая таблицу accounts_user. Отдельная миграция приложения project_first_app (`0004_move_owner_data_to_users`) переносит существующие учётные записи с сохранением хешей паролей и групп, преобразует прежние записи владельцев Owner в пользовательские записи User и переназначает связи владения и удостоверений. Старым владельцам создаются учётные записи с автоматически созданными именами и отключённым паролем; администраторы сохраняют свои учётные данные. Дополнительные поля старых владельцев остаются пустыми, поскольку ранее они не хранились.
+
+Для расширения стандартной аутентификации создана модель `User` на основе `AbstractUser` в `accounts/models.py`:
+
+```
+from django.contrib.auth.models import AbstractUser
+from django.db import models
+
+
+class User(AbstractUser):
+    birth_date = models.DateTimeField(null=True, blank=True)
+    passport_number = models.CharField(max_length=20, blank=True)
+    home_address = models.TextField(blank=True)
+    nationality = models.CharField(max_length=100, blank=True)
+
+    def __str__(self):
+        return f"{self.first_name} {self.last_name}".strip() or self.username
+```
+Вносим соответвующие изменения и в `forms.py` чтобы изменить форму ввода владельца, что у нас была раньше (`OwnerForm`) на форму регистрации пользователя `UserRegistrationForm`:
+
+```
+from django.contrib.auth.forms import UserCreationForm
+
+from accounts.models import User
+
+class UserRegistrationForm(UserCreationForm):
+    passport_number = forms.CharField(max_length=20)
+    home_address = forms.CharField(widget=forms.Textarea)
+    nationality = forms.CharField(max_length=100)
+
+    class Meta:
+        model = User
+        fields = (
+            "username",
+            "first_name",
+            "last_name",
+            "birth_date",
+            "passport_number",
+            "home_address",
+            "nationality",
+        )
+```
+
+Наследуем базовую форму пользователя, добавляем туда новые атрибуты, импортируем новую модель пользователя, добавляем поля новых атрибутов и переименовываем старые (`surname` в `last_name`)
+
+Так как наша новая модель пользователя User и соответвующая форма заменяет собой модель Owner из основной папки приложения, ее мы удаляем и вносим соответвующие изменения в код: 
+
+- В `views.py` заменяем модель Owner на модель User и форму OwnerForm на новую UserRegistrationForm. Не забываем, что обычные пользователи не должны видель пользователей-администраторов, поэтому фильтруем по `is_superuser=False`
+
+- В `models.py` основной папки приложения импортируем файл настроек `settings.py` для доступа к AUTH_USER_MODEL, ссылкой на который (`settings.AUTH_USER_MODEL`) мы заменяем ранее существовавшие ссылки на `Owner`
+
+Сами мы задаем только дополнительные поля - поля имен, электронной почты и паролей уже входят в `AbstractUser` и наследуются. 
+
+В `settings.py` проекта добавляем `accounts` в ISOLATED_APPS и подключаем модель для авторизации:
+
+```
+AUTH_USER_MODEL = 'accounts.User'
+```
+
+Не забываем вносить изменения в шаблоны всех страниц, связанных с пользователем - добавляем место под отображение новых полей атрибутов, переименовываем атрибуты, название которых отличалось у `Owner` и `AbstractUser`: `id_owner` в `pk`, `surname` в `last_name`. На страницу регистрации в форму `owner_form` добавляем отображение ошибок валидации регистрационных даных (валидация создана автоматически самим Django и изменяется в файле `settings.py` - если данные не валидны, запись о новом владельце(пользователе) не создастся)
+
+![Результат Практического задания 2.3](images/subtask21.png)
+![Результат Практического задания 2.3](images/subtask22.png)
+
+В Django Admin добавлены поля паспорта, домашнего адреса, национальности и даты рождения, а владелец теперь не просто регистрируется. а регистрируется именно как модель учетной записи Django. 
+
+```
+@admin.register(User)
+class CustomUserAdmin(UserAdmin):
+    fieldsets = UserAdmin.fieldsets + (
+        (
+            "Владелец автомобиля",
+            {"fields": ("birth_date", "passport_number", "home_address", "nationality")},
+        ),
+    )
+    add_fieldsets = UserAdmin.add_fieldsets + (
+        (
+            "Владелец автомобиля",
+            {
+                "fields": (
+                    "first_name",
+                    "last_name",
+                    "birth_date",
+                    "passport_number",
+                    "home_address",
+                    "nationality",
+                )
+            },
+        ),
+    )
+    list_display = UserAdmin.list_display + ("passport_number", "nationality")
+```
+
+![Результат Практического задания 2.3](images/subtask23.png)
+![Результат Практического задания 2.3](images/subtask24.png)
+
+Как мы видим, со стороны администратора владелец теперь действительно отображается как пользователь со всеми соответвующими полями - у старых пользователей, добавленых до возведения владельцев до пользователей, являются пустыми.
 
 ## 2. Выполнение основного задания
