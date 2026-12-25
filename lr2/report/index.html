@@ -434,10 +434,49 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#11-no22" class="md-nav__link">
+  <a href="#12-no22" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1.1 Практическое занятие №2.2
+        1.2 Практическое занятие №2.2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-no23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Практическое занятие №2.3
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.3 Практическое занятие №2.3">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#django-admin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сделайте «Владельца автомобиля» пользователем — расширьте модель пользователя его атрибутами. О пользователе должна храниться следующая информация: номер паспорта, домашний адрес, национальность. Дополнительно: отобразите новые поля пользователя в Django Admin, отредактируйте код из предыдущих работ так, чтобы выводилась информация о пользователях, реализуйте интерфейс создания пользователя с новыми атрибутами.
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Выполнение основного задания
       
     </span>
   </a>
@@ -509,10 +548,49 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#11-no22" class="md-nav__link">
+  <a href="#12-no22" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1.1 Практическое занятие №2.2
+        1.2 Практическое занятие №2.2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-no23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Практическое занятие №2.3
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.3 Практическое занятие №2.3">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#django-admin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сделайте «Владельца автомобиля» пользователем — расширьте модель пользователя его атрибутами. О пользователе должна храниться следующая информация: номер паспорта, домашний адрес, национальность. Дополнительно: отобразите новые поля пользователя в Django Admin, отредактируйте код из предыдущих работ так, чтобы выводилась информация о пользователях, реализуйте интерфейс создания пользователя с новыми атрибутами.
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Выполнение основного задания
       
     </span>
   </a>
@@ -608,8 +686,245 @@ def owner_detail(request, owner_id):
 </code></pre>
 <p>6) Создайте файл urls.py в папке приложения, подключите его к главному urls.py проекта через include(). Опишите URL-маршрут, который принимает идентификатор владельца и вызывает представление из задания 4.</p>
 <p>В <code>urls.py</code> проекта и новосозданном для приложения добавляем код из текста задачи добавляем маршрут к Владельцам (cтранице с ними) и запускаем сервер по запрошенному адресу:</p>
-<p><img alt="Результат Практического задания 2.1 4" src="../images/subtask7.png" /></p>
-<h2 id="11-no22">1.1 Практическое занятие №2.2</h2>
+<p><img alt="Результат Практического задания 2.1 6" src="../images/subtask7.png" /></p>
+<h2 id="12-no22">1.2 Практическое занятие №2.2</h2>
+<p>1) Правильно настройте связь между автомобилем, владением и владельцем. У владения есть дата начала и дата окончания — используйте промежуточную модель</p>
+<p>Подключаем ассоциативную сущность <code>owners</code> в модель машины (Car), модель Ownership уже была, также добавляем методы из кода перед задаием, так как раньше их не было</p>
+<p>Измененный код смотреть в файле <code>project_first_app/models.py</code></p>
+<p>Изменения (новое поле) добавляюся миграцией <code>0002_car_owners.py</code></p>
+<p>2) Реализуйте вывод всех владельцев функционально (FBV). Добавьте данные минимум о трёх владельцах. Нужны контроллер (views) и шаблоны (templates)</p>
+<p>Список владельцев реализован функциональным представлением <code>owner_list</code> в <code>view.py</code> и шаблоном <code>owner_list.html</code>. </p>
+<pre><code>def owner_list(request):
+    owners = Owner.objects.order_by(&quot;surname&quot;, &quot;first_name&quot;)
+    return render(request, &quot;project_first_app/owner_list.html&quot;, {&quot;owners&quot;: owners})
+</code></pre>
+<p>Демонстрационные данные добавляются миграцией <code>0003_seed_practice2_data</code>.</p>
+<p>Маршрут: <code>/owners/</code>; из списка можно перейти на ранее созданную страницу владельца <code>/owner/{id}</code>.</p>
+<p>Добавляем неоходимые изменения в <code>urls.py</code> приложения:</p>
+<pre><code>urlpatterns = [
+    path(&quot;owners/&quot;, views.owner_list, name=&quot;owner_list&quot;),
+]
+</code></pre>
+<p><img alt="Результат Практического задания 2.2 2" src="../images/subtask8.png" /></p>
+<p>Как мы видим, выводятся данные о двух ранее добавленных владельцах (см практическое задание 1 пункт 4) и новых добавленных трех, в сумме 5.</p>
+<p>3) Реализуйте вывод всех автомобилей, вывод автомобиля по id и обновление на основе классов (CBV). Добавьте данные минимум о трёх автомобилях. Нужны контроллер (views) и шаблоны (templates)</p>
+<p>Список автомобилей, просмотр автомобиля по первичному ключу и редактирование реализованы классовыми представлениями <code>CarListView</code>, <code>CarDetailView</code> и <code>CarUpdateView</code> в <code>view.py</code>. </p>
+<pre><code>class CarListView(ListView):
+    model = Car
+    template_name = &quot;project_first_app/car_list.html&quot;
+    context_object_name = &quot;cars&quot;
+    ordering = (&quot;registration_number&quot;,)
+
+class CarDetailView(DetailView):
+    model = Car
+    template_name = &quot;project_first_app/car_detail.html&quot;
+    context_object_name = &quot;car&quot;
+
+class CarUpdateView(UpdateView):
+    model = Car
+    fields = (&quot;registration_number&quot;, &quot;make&quot;, &quot;model&quot;, &quot;color&quot;)
+    template_name = &quot;project_first_app/car_form.html&quot;
+    success_url = reverse_lazy(&quot;car_list&quot;)
+</code></pre>
+<p>Для них созданы шаблоны <code>car_list.html</code>, <code>car_detail.html</code> и <code>car_form.html</code>. Миграция <code>0003_seed_practice2_data</code> добавляет три демонстрационных автомобиля.</p>
+<p>Маршруты: <code>/cars/</code>, <code>/cars/&lt;id&gt;/</code> и <code>/cars/&lt;id&gt;/update/</code>.</p>
+<p>Добавляем неоходимые изменения в <code>urls.py</code> приложения:</p>
+<pre><code>urlpatterns = [
+    path(&quot;cars/&quot;, views.CarListView.as_view(), name=&quot;car_list&quot;),
+    path(&quot;cars/&lt;int:pk&gt;/&quot;, views.CarDetailView.as_view(), name=&quot;car_detail&quot;),
+    path(&quot;cars/&lt;int:pk&gt;/update/&quot;, views.CarUpdateView.as_view(), name=&quot;car_update&quot;),
+]
+</code></pre>
+<p><img alt="Результат Практического задания 2.2 3" src="../images/subtask9.png" /></p>
+<p>Как мы видим, выводятся данные о четырех ранее добавленных владельцах (см практическое задание 1 пункт 4) и новых добавленных трех, в сумме 7.</p>
+<p><img alt="Результат Практического задания 2.2 3" src="../images/subtask10.png" /></p>
+<p><img alt="Результат Практического задания 2.2 3" src="../images/subtask11.png" /></p>
+<p>Изменим цвет машины с серебристого на красный и убедимся, что он изменился:</p>
+<p><img alt="Результат Практического задания 2.2 3" src="../images/subtask12.png" /></p>
+<p>Проверим терминал:</p>
+<p><img alt="Результат Практического задания 2.2 3" src="../images/subtask13.png" /></p>
+<p>4) Реализуйте форму ввода владельца функционально (FBV). Добавьте минимум ещё трёх владельцев через форму. Нужны форма (Form), контроллер (views) и шаблоны (templates)</p>
+<p>Для ввода владельца создан файл <code>forms.py</code> и форма <code>OwnerForm</code>. </p>
+<pre><code>from django import forms
+from .models import Car, Owner
+
+class OwnerForm(forms.ModelForm):
+    class Meta:
+        model = Owner
+        fields = (&quot;surname&quot;, &quot;first_name&quot;, &quot;birth_date&quot;)
+</code></pre>
+<p>FBV <code>owner_create</code> в <code>views.py</code> показывает пустую форму при GET, проверяет и сохраняет отправленные данные при POST, затем перенаправляет к списку владельцев. </p>
+<pre><code>def owner_create(request):
+    if request.method == &quot;POST&quot;:
+        form = OwnerForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect(&quot;owner_list&quot;)
+    else:
+        form = OwnerForm()
+    return render(request, &quot;owner_form.html&quot;, {&quot;form&quot;: form})
+</code></pre>
+<p>Шаблон формы — <code>owner_form.html</code>, внесены изменения в шаблон <code>owner_list.html</code> - кнопка добавить владельца; список доступен по адресу <code>/owners/</code>, форма — <code>/owners/add/</code>.</p>
+<p>Добавляем неоходимые изменения в <code>urls.py</code> приложения:</p>
+<pre><code>urlpatterns = [
+    path(&quot;owners/add/&quot;, views.owner_create, name=&quot;owner_create&quot;),
+]
+</code></pre>
+<p>Данные добавлены через форму (теперь в сумме их в базе 8):</p>
+<p><img alt="Результат Практического задания 2.2 4" src="../images/subtask14.png" />
+<img alt="Результат Практического задания 2.2 4" src="../images/subtask15.png" />
+<img alt="Результат Практического задания 2.2 4" src="../images/subtask16.png" /></p>
+<p>5) Реализуйте форму создания, обновления и удаления автомобиля на основе классов (CBV). Добавьте минимум ещё три автомобиля. Нужны форма (Form), контроллер (views) и шаблоны (templates)</p>
+<p>Для создания и обновления автомобиля создана <code>CarForm</code> в файле <code>forms.py</code>.</p>
+<pre><code>class CarForm(forms.ModelForm):
+    class Meta:
+        model = Car
+        fields = (&quot;registration_number&quot;, &quot;make&quot;, &quot;model&quot;, &quot;color&quot;)
+</code></pre>
+<p>Классовые представления <code>CarCreateView</code>, <code>CarUpdateView</code> и <code>CarDeleteView</code> в <code>views.py</code> реализуют создание, обновление и подтверждаемое удаление.</p>
+<pre><code>class CarCreateView(CreateView):
+    model = Car
+    form_class = CarForm
+    template_name = &quot;car_form.html&quot;
+    success_url = reverse_lazy(&quot;car_list&quot;)
+
+class CarUpdateView(UpdateView):
+    model = Car
+    form_class = CarForm
+    template_name = &quot;car_form.html&quot;
+    success_url = reverse_lazy(&quot;car_list&quot;)
+
+class CarDeleteView(DeleteView):
+    model = Car
+    template_name = &quot;car_confirm_delete.html&quot;
+    success_url = reverse_lazy(&quot;car_list&quot;)
+</code></pre>
+<p>Шаблоны формы и подтверждения: <code>car_form.html</code> и <code>car_confirm_delete.html</code>, внесены изменения в шаблон <code>car_list.html</code> - кнопка удалить автомобиль. </p>
+<p>Маршруты - список: <code>/cars/</code>; добавление: <code>/cars/add/</code>; изменение и удаление: <code>/cars/&lt;id&gt;/update/</code> и <code>/cars/&lt;id&gt;/delete/</code>.</p>
+<p>Добавляем неоходимые изменения в <code>urls.py</code> приложения:</p>
+<pre><code>urlpatterns = [
+    path(&quot;cars/add/&quot;, views.CarCreateView.as_view(), name=&quot;car_create&quot;),
+    path(&quot;cars/&lt;int:pk&gt;/delete/&quot;, views.CarDeleteView.as_view(), name=&quot;car_delete&quot;),
+]
+</code></pre>
+<p>Данные добавлены через форму (теперь в сумме их в базе 10):</p>
+<p><img alt="Результат Практического задания 2.2 5" src="../images/subtask17.png" />
+<img alt="Результат Практического задания 2.2 5" src="../images/subtask18.png" />
+<img alt="Результат Практического задания 2.2 5" src="../images/subtask19.png" />
+<img alt="Результат Практического задания 2.2 5" src="../images/subtask20.png" /></p>
+<h2 id="13-no23">1.3 Практическое занятие №2.3</h2>
+<h3 id="django-admin">Сделайте «Владельца автомобиля» пользователем — расширьте модель пользователя его атрибутами. О пользователе должна храниться следующая информация: номер паспорта, домашний адрес, национальность. Дополнительно: отобразите новые поля пользователя в Django Admin, отредактируйте код из предыдущих работ так, чтобы выводилась информация о пользователях, реализуйте интерфейс создания пользователя с новыми атрибутами.</h3>
+<p>Это потребует от нас серьезных изменений в моделях. Принято решение выделить отдельно Django-приложение accounts, потому что проект уже имел миграции и данные, а у пользовательской модели должна быть своя начальная миграция (<code>0001_initial.py</code>), создающая таблицу accounts_user. Отдельная миграция приложения project_first_app (<code>0004_move_owner_data_to_users</code>) переносит существующие учётные записи с сохранением хешей паролей и групп, преобразует прежние записи владельцев Owner в пользовательские записи User и переназначает связи владения и удостоверений. Старым владельцам создаются учётные записи с автоматически созданными именами и отключённым паролем; администраторы сохраняют свои учётные данные. Дополнительные поля старых владельцев остаются пустыми, поскольку ранее они не хранились.</p>
+<p>Для расширения стандартной аутентификации создана модель <code>User</code> на основе <code>AbstractUser</code> в <code>accounts/models.py</code>:</p>
+<pre><code>from django.contrib.auth.models import AbstractUser
+from django.db import models
+
+
+class User(AbstractUser):
+    birth_date = models.DateTimeField(null=True, blank=True)
+    passport_number = models.CharField(max_length=20, blank=True)
+    home_address = models.TextField(blank=True)
+    nationality = models.CharField(max_length=100, blank=True)
+
+    def __str__(self):
+        return f&quot;{self.first_name} {self.last_name}&quot;.strip() or self.username
+</code></pre>
+<p>Вносим соответвующие изменения и в <code>forms.py</code> чтобы изменить форму ввода владельца, что у нас была раньше (<code>OwnerForm</code>) на форму регистрации пользователя <code>UserRegistrationForm</code>:</p>
+<pre><code>from django.contrib.auth.forms import UserCreationForm
+
+from accounts.models import User
+
+class UserRegistrationForm(UserCreationForm):
+    passport_number = forms.CharField(max_length=20)
+    home_address = forms.CharField(widget=forms.Textarea)
+    nationality = forms.CharField(max_length=100)
+
+    class Meta:
+        model = User
+        fields = (
+            &quot;username&quot;,
+            &quot;first_name&quot;,
+            &quot;last_name&quot;,
+            &quot;birth_date&quot;,
+            &quot;passport_number&quot;,
+            &quot;home_address&quot;,
+            &quot;nationality&quot;,
+        )
+</code></pre>
+<p>Наследуем базовую форму пользователя, добавляем туда новые атрибуты, импортируем новую модель пользователя, добавляем поля новых атрибутов и переименовываем старые (<code>surname</code> в <code>last_name</code>)</p>
+<p>Так как наша новая модель пользователя User и соответвующая форма заменяет собой модель Owner из основной папки приложения, ее мы удаляем и вносим соответвующие изменения в код: </p>
+<ul>
+<li>
+<p>В <code>views.py</code> заменяем модель Owner на модель User и форму OwnerForm на новую UserRegistrationForm. Не забываем, что обычные пользователи не должны видель пользователей-администраторов, поэтому фильтруем по <code>is_superuser=False</code></p>
+</li>
+<li>
+<p>В <code>models.py</code> основной папки приложения импортируем файл настроек <code>settings.py</code> для доступа к AUTH_USER_MODEL, ссылкой на который (<code>settings.AUTH_USER_MODEL</code>) мы заменяем ранее существовавшие ссылки на <code>Owner</code></p>
+</li>
+</ul>
+<p>Сами мы задаем только дополнительные поля - поля имен, электронной почты и паролей уже входят в <code>AbstractUser</code> и наследуются. </p>
+<p>В <code>settings.py</code> проекта добавляем <code>accounts</code> в ISOLATED_APPS и подключаем модель для авторизации:</p>
+<pre><code>AUTH_USER_MODEL = 'accounts.User'
+</code></pre>
+<p>Не забываем вносить изменения в шаблоны всех страниц, связанных с пользователем - добавляем место под отображение новых полей атрибутов, переименовываем атрибуты, название которых отличалось у <code>Owner</code> и <code>AbstractUser</code>: <code>id_owner</code> в <code>pk</code>, <code>surname</code> в <code>last_name</code>. На страницу регистрации в форму <code>owner_form</code> добавляем отображение ошибок валидации регистрационных даных (валидация создана автоматически самим Django и изменяется в файле <code>settings.py</code> - если данные не валидны, запись о новом владельце(пользователе) не создастся)</p>
+<p><img alt="Результат Практического задания 2.3" src="../images/subtask21.png" />
+<img alt="Результат Практического задания 2.3" src="../images/subtask22.png" /></p>
+<p>В Django Admin добавлены поля паспорта, домашнего адреса, национальности и даты рождения, а владелец теперь не просто регистрируется. а регистрируется именно как модель учетной записи Django. </p>
+<pre><code>@admin.register(User)
+class CustomUserAdmin(UserAdmin):
+    fieldsets = UserAdmin.fieldsets + (
+        (
+            &quot;Владелец автомобиля&quot;,
+            {&quot;fields&quot;: (&quot;birth_date&quot;, &quot;passport_number&quot;, &quot;home_address&quot;, &quot;nationality&quot;)},
+        ),
+    )
+    add_fieldsets = UserAdmin.add_fieldsets + (
+        (
+            &quot;Владелец автомобиля&quot;,
+            {
+                &quot;fields&quot;: (
+                    &quot;first_name&quot;,
+                    &quot;last_name&quot;,
+                    &quot;birth_date&quot;,
+                    &quot;passport_number&quot;,
+                    &quot;home_address&quot;,
+                    &quot;nationality&quot;,
+                )
+            },
+        ),
+    )
+    list_display = UserAdmin.list_display + (&quot;passport_number&quot;, &quot;nationality&quot;)
+</code></pre>
+<p><img alt="Результат Практического задания 2.3" src="../images/subtask23.png" />
+<img alt="Результат Практического задания 2.3" src="../images/subtask24.png" /></p>
+<p>Как мы видим, со стороны администратора владелец теперь действительно отображается как пользователь со всеми соответвующими полями - у старых пользователей, добавленых до возведения владельцев до пользователей, являются пустыми.</p>
+<h2 id="2">2. Выполнение основного задания</h2>
+<p>Для начала также, как и в тестовом окружении, в основном окружении мы устанавливаем Django (и остальные <code>requirements.txt</code> - <code>psycopg[binary]</code> — это зависимость для подключения Python/Django к PostgreSQL, Jinja - шаблонизатор для сайтов) и вышеописанными командами создаем приложение conferences</p>
+<pre><code>python -m pip install -r requirements.txt
+django-admin startproject laboratory_work_2
+cd laboratory_work_2
+python manage.py startapp conferences
+</code></pre>
+<p>Файлы проекта лежат в папке <code>config</code></p>
+<p>Нам нужны 5 моделей (смотреть файл <code>models.py</code>):</p>
+<ul>
+<li>
+<p>Тематики конференций (единственный атрибут - название) - можно было бы конечно задать, как атрибут конференции, но лучше отделить, если на тематику конференции может быть навешана потом отдельная логика</p>
+</li>
+<li>
+<p>Помещение конференции (место провеения - название, адрес и описание)</p>
+</li>
+<li>
+<p>Регистрация спикера (автора для выступления было решено назвать спикером - внешний ключ - ссылка на конкретную конференцию, на которую зарегистрировался пользователь, внешний ключ-ссылка на пользователя - автора, который регистрируется (используется стандартная модель AUTH_USER_MODEL от Django, поэтому эту модель нам отдельно создавать не надо - так как нам не нужно добавлять ей никаких новых атрибутов), )</p>
+</li>
+</ul>
+<p><img alt="Результат Лабораторная 2" src="../images/task1.png" />
+<img alt="Результат Лабораторная 2" src="../images/task2.png" />
+<img alt="Результат Лабораторная 2" src="../images/task3.png" />
+<img alt="Результат Лабораторная 2" src="../images/task4.png" />
+<img alt="Результат Лабораторная 2" src="../images/task5.png" />
+<img alt="Результат Лабораторная 2" src="../images/task6.png" />
+<img alt="Результат Лабораторная 2" src="../images/task7.png" />
+<img alt="Результат Лабораторная 2" src="../images/task8.png" /></p>
 
 
 
